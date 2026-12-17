@@ -1,62 +1,51 @@
-# Nuxt SaaS Template
+# Личный проект веб-сервиса для быстрого анализа резюме с помощью AI
+Многостраничный сервис для рекрутеров или соискателей, позволяющий быстро проверять большое количество резюме с помощью ИИ.
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+## Как запустить
+1. Клонировать репозиторий ``https://github.com/Sanwed/resumai.git``.
+2. ``npm run dev`` – запуск проекта для локальной разработки.
+3. ``npm run build`` – сборка проекта.
+4. ``npm run stripe-webhook`` – необходимо локально для работы сервисов Stripe при работе над модулем оплаты.
+5. ``npx inngest-cli@latest dev`` – необходимо при работе над логикой inngest.
 
-Fully built SaaS application to launch your next project with a landing page, a pricing page, a documentation and a blog powered by [Nuxt UI](https://ui.nuxt.com) components.
+## Особенности и функцинал
+- Основные страницы: Главная, Тарифы и токены, Последние обновления, Юридические страницы, Вход/Регистрация, Дашборд, Управление аккаунтом
+- Смена светлой и темной темы.
+- Лендинг страницы с подробным описанием сервиса.
+- Юридические страницы Политика конфиденциальности, Условия использования, Соглашение с Cookies реализованы с помощью nuxt/content модуля.
+- Товары (тарифы) для покупки созданы с помощью Stripe. Для совершения покупки необходима авторизация, купленные токены сразу добавляются на аккаунт.
+- Регистрация/авторизация с помощью BetterAuth. Поддерживает вход по почте и соц-сетям (GitHub, Google, LinkedIn).
+- Доступно управление и редактирование данных аккаунта: аватар, имя, смена почты, подключение/отключение дополнительных способов входа, удаление аккаунта.
+- Удобное и простое создание проектов, доступно редактирование названия проекта, его цвета и удаление проекта.
+- Каждый проект содержит следующие модули: Описание вакансии, Упралвение файлами (резюме), Результаты анализов.
+- Редактирование описания вакансии с помощью разметки MarkDown и простым удобным редактором, блок может сворачиваться и разворачиваться для компактности.
+- Загрузка файлов доступна с помощью выбора или переноса нужных файлов. Количество, размер и формат файлов строго ограничены, доступен поиск загруженных файлов.
+- После загрузки выбранных файлов сразу начинается фоновый процесс, который в реальном времени передает данные клиенту: обработка файла, анализ полученного текста с помощью ИИ, получение итогового вердикта от ИИ-агента и вывод результатов на клиенте.
+- Прогресс анализа в реальном времени показывается у каждого файла.
+- После анализа файлу присваивается цвет ошибки или успеха, по которым можно легко отличить успешные обработки.
+- Каждый файл, который прошел обработку может быть удален или обработка может быть запущена повторно (работает на несколько файлов при использовании выбора файлов).
+- После завершения анализа или его ошибки пользователю приходит уведомление о статусе.
+- Удобный навигация и поиск страниц сайта или проектов.
+- Экспорт полученных результатов в виде PDF или CSV.
 
-- [Live demo](https://saas-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
+## Технологии
+- Nuxt 3
+- Vue 3
+- TypeScript
+- Nuxt UI
+- AI SDK
+- Prisma ORM
+- Better Auth
+- Inngest
+- Resend
+- Stripe
+- Tailwind
+- Zod
 
-<a href="https://saas-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-    <img alt="Nuxt SaaS Template" src="https://ui.nuxt.com/assets/templates/nuxt/saas-light.png">
-  </picture>
-</a>
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui/saas
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=saas&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fsaas&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fsaas-dark.png&demo-url=https%3A%2F%2Fsaas-template.nuxt.dev%2F&demo-title=Nuxt%20SaaS%20Template&demo-description=A%20SaaS%20template%20with%20landing%2C%20pricing%2C%20docs%20and%20blog%20powered%20by%20Nuxt%20Content.)
-
-## Setup
-
-Make sure to install the dependencies:
-
-```bash
-pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-pnpm dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-pnpm build
-```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.
+# Скриншоты
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 23 56 PM" src="https://github.com/user-attachments/assets/6a3bd424-354f-49d5-8093-1c8fb2ed6807" />
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 24 20 PM" src="https://github.com/user-attachments/assets/e8ad95d7-5603-458f-8265-9aac81565071" />
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 24 30 PM" src="https://github.com/user-attachments/assets/a56b0f2a-5128-409f-b3fe-b79b9a2b754d" />
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 25 05 PM" src="https://github.com/user-attachments/assets/fa0da06c-4940-4d88-b214-732441fccf20" />
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 27 03 PM" src="https://github.com/user-attachments/assets/7aa770df-03c0-407e-8613-65ef59845d3e" />
+<img width="1459" height="835" alt="Screenshot 2026-12-17 at 8 28 00 PM" src="https://github.com/user-attachments/assets/42f6892a-e997-46de-81ee-d6b0981039eb" />
