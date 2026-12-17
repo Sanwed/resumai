@@ -12,7 +12,8 @@
 
   const { open } = useNotification();
 
-  const currentProject = computed(() => projects.value?.find((project) => project.id === route.params.id));
+  const projectId = computed(() => String(route.params.id));
+  const currentProject = computed(() => projects.value?.find((project) => project.id === projectId.value));
 
   const [
     { data: session },
@@ -21,18 +22,18 @@
   ] = await Promise.all([
     authClient.useSession(useAuthFetch),
     useLazyFetch('/api/file', {
-      key: `project-files-${currentProject.value?.id}`,
-      query: { projectId: currentProject.value?.id },
+      key: `project-files-${projectId.value}`,
+      query: { projectId: projectId.value },
     }),
     useLazyFetch('/api/analysis', {
       query: {
-        projectId: currentProject.value?.id,
+        projectId: projectId.value,
       },
-      key: `project-analysis-${currentProject?.value?.id}`,
+      key: `project-analysis-${projectId.value}`,
     }),
   ]);
 
-  const { error: realtimeError, connect, disconnect } = useRealtimeConnection(currentProject.value?.id ?? '');
+  const { error: realtimeError, connect, disconnect } = useRealtimeConnection(projectId.value);
 
   onMounted(() => {
     connect();

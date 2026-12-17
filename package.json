@@ -18,7 +18,7 @@
   "scripts": {
     "build": "prisma generate && nuxt build",
     "dev": "nuxt dev",
-    "stripe-webhook": "stripe listen --forward-to http://localhost:3000/api/stripe/webhook",
+    "stripe-webhook": "stripe listen --all-snapshot --forward-to http://localhost:3000/api/stripe/webhook",
     "preview": "nuxt preview",
     "postinstall": "prisma generate && nuxt prepare",
     "lint": "eslint .",
