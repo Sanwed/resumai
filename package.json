@@ -18,7 +18,7 @@
   "scripts": {
     "build": "prisma generate && nuxt build",
     "dev": "nuxt dev",
-    "stripe-webhook": "stripe listen --all-snapshot --forward-to http://localhost:3000/api/stripe/webhook",
+    "stripe-webhook": "stripe listen --all-thin --forward-to http://localhost:3000/api/stripe/webhook",
     "preview": "nuxt preview",
     "postinstall": "prisma generate && nuxt prepare",
     "lint": "eslint .",
@@ -51,7 +51,7 @@
     "pdfkit": "^0.19.1",
     "pg": "^8.22.0",
     "resend": "^6.18.0",
-    "stripe": "^22.4.0",
+    "stripe": "^23.3.0",
     "tailwindcss": "^4.3.3",
     "unpdf": "^1.8.0",
     "zod": "^4.4.3"

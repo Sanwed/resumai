@@ -15,17 +15,17 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Empty body' });
   }
 
-  let stripeEvent: Stripe.Event;
+  let stripeEvent: Stripe.V2.Core.EventNotification;
   try {
-    stripeEvent = stripe.webhooks.constructEvent(rawBody, signature, config.stripeWebhookSecret);
+    stripeEvent = stripe.parseEventNotification(rawBody, signature, config.stripeWebhookSecret);
   } catch (err) {
     console.error('[POST] /api/stripe/webhook', err);
     throw createError({ statusCode: 400, statusMessage: 'Invalid signature' });
   }
 
   switch (stripeEvent.type) {
-    case 'payment_intent.succeeded': {
-      const paymentIntent = stripeEvent.data.object;
+    case 'v1.payment_intent.succeeded': {
+      const paymentIntent = (await stripeEvent.fetchRelatedObject()) as Stripe.PaymentIntent;
       const customerId = paymentIntent.customer;
       const userId = paymentIntent.metadata.user_id;
       const tokensValue = paymentIntent.metadata.tokens_value;
@@ -93,8 +93,8 @@ export default defineEventHandler(async (event) => {
 
       break;
     }
-    case 'payment_intent.payment_failed': {
-      const paymentIntent = stripeEvent.data.object;
+    case 'v1.payment_intent.payment_failed': {
+      const paymentIntent = (await stripeEvent.fetchRelatedObject()) as Stripe.PaymentIntent;
 
       console.log('Payment failed for:', paymentIntent.id);
       console.log('Failure reason:', paymentIntent.last_payment_error?.message);
