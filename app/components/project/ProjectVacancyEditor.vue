@@ -10,6 +10,9 @@
 
   const props = defineProps<Props>();
 
+  const colorMode = useColorMode();
+  const isDark = computed(() => colorMode.value === 'dark');
+
   const toolbars: ToolbarNames[] = [
     'bold',
     'italic',
@@ -86,12 +89,14 @@
           v-if="!collapsed"
           :id="`vacancy-description-${projectId}`"
           v-model="currentText"
+          :theme="isDark ? 'dark' : 'light'"
           class="h-91.75! overflow-auto! border-none! bg-transparent! p-4"
         />
       </div>
       <MdEditor
         v-else
         v-model="currentText"
+        :theme="isDark ? 'dark' : 'light'"
         :preview="false"
         :toolbars="toolbars"
         language="en-US"

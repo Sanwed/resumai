@@ -354,12 +354,14 @@
         variant="soft"
         :ui="{
           root: [
-            'group border border-2 border-transparent relative w-full text-left bg-neutral-200 mb-2 hover:bg-primary-100 active:bg-primary-200',
-            item.active ? 'bg-primary-100 border-primary-500' : '',
+            'group border border-2 border-transparent relative w-full text-left bg-neutral-200 mb-2 hover:bg-primary-100 dark:bg-transparent dark:hover:bg-neutral-900',
+            item.active ? 'bg-primary-100 border-primary-500 dark:bg-transparent' : '',
             selectedFileIds.includes(item.id) ? 'bg-primary-200! border-primary-400' : '',
-            item.status === 'succeed' ? 'bg-success-200 hover:bg-success-100 has-focus-visible:bg-success-100' : '',
+            item.status === 'succeed'
+              ? 'bg-success-200 hover:bg-success-100 has-focus-visible:bg-success-100 dark:bg-success-800 dark:hover:bg-success-900 dark:has-focus-visible:bg-success-900 '
+              : '',
             item.status === 'failed' || item.incomplete
-              ? 'bg-error-200 hover:bg-error-100 has-focus-visible:bg-error-100'
+              ? 'bg-error-200 hover:bg-error-100 has-focus-visible:bg-error-100 dark:bg-error-800 dark:hover:bg-error-900 dark:has-focus-visible:bg-error-900'
               : '',
           ],
           body: 'p-2 sm:p-2 group',
